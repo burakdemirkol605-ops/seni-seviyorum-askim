@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barıştık mı? ❤️</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fce4ec;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #btn-yes {
+            background-color: #4caf50;
+            z-index: 100;
+        }
+
+        #btn-no {
+            background-color: #f44336;
+        }
+
+        #btn-yes:hover { transform: scale(1.05); background-color: #45a049; }
+        #btn-no:hover { transform: scale(0.95); }
+
+        /* Başarı Sayfası Stilleri */
+        .hidden { display: none; }
+        
+        .success-content h1 { font-size: 4rem; }
+        
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 2rem;
+            animation: float 4s infinite ease-in;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-card" class="container">
+        <h1 id="question-text">Barıştık mı?</h1>
+        <div class="btn-container">
+            <button id="btn-yes" onclick="showSuccess()">Evet</button>
+            <button id="btn-no" onclick="handleNo()">Hayır</button>
+        </div>
+    </div>
+
+    <div id="success-screen" class="container hidden">
+        <h1>Biliyordum! ❤️</h1>
+        <p style="font-size: 1.5rem; color: #ad1457;">Seni seviyorum!</p>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        let yesScale = 1;
+        const questionText = document.getElementById('question-text');
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const mainCard = document.getElementById('main-card');
+        const successScreen = document.getElementById('success-screen');
+
+        function handleNo() {
+            clickCount++;
+            
+            // Metni değiştir
+            questionText.innerText = "Emin misin?";
+            
+            // Evet butonunu büyüt
+            yesScale += 1.5; // Her seferinde ciddi bir büyüme
+            btnYes.style.transform = `scale(${yesScale})`;
+
+            // 8. tıklamada (veya buton ekranı kapladığında) "Hayır"ı gizle
+            if (clickCount >= 8) {
+                btnNo.style.display = "none";
+                btnYes.style.position = "fixed";
+                btnYes.style.top = "0";
+                btnYes.style.left = "0";
+                btnYes.style.width = "100vw";
+                btnYes.style.height = "100vh";
+                btnYes.style.borderRadius = "0";
+                btnYes.innerText = "EVET!";
+            }
+        }
+
+        function showSuccess() {
+            mainCard.classList.add('hidden');
+            successScreen.classList.remove('hidden');
+            createHearts();
+        }
+
+        function createHearts() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '🎈'; // Kalpli balon sembolü
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    document.body.appendChild(heart);
+                    
+                    // Ekranı temiz tutmak için balonları sil
+                    setTimeout(() => heart.remove(), 5000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
